@@ -1,0 +1,7 @@
+{
+  "events": [
+    { "id": "new_year", "name": "Новый год", "bonusMultiplier": 1.5 },
+    { "id": "cat_day", "name": "День кошек", "bonusMultiplier": 2.0 },
+    { "id": "summer_fest", "name": "Летний фестиваль", "bonusMultiplier": 1.5 }
+  ]
+}

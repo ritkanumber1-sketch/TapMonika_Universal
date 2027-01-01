@@ -1,0 +1,15 @@
+{
+  "tracks": [
+    { "id": "track_01", "title": "Основная тема", "file": "audio/tap_sound.mp3" },
+    { "id": "track_02", "title": "ХАБИБ — Моя малышка", "file": "audio/track_02.mp3" },
+    { "id": "track_03", "title": "А не спеши ты нас хоронить", "file": "audio/track_03.mp3" },
+    { "id": "track_04", "title": "Мультивитамин от всех болезней", "file": "audio/track_04.mp3" },
+    { "id": "track_05", "title": "Бэйби, вылетай", "file": "audio/track_05.mp3" },
+    { "id": "track_06", "title": "Ваня Дмитриенко — Ртуть", "file": "audio/track_06.mp3" },
+    { "id": "track_07", "title": "Джиган, Artik & Asti, NILETTO — Худи", "file": "audio/track_07.mp3" },
+    { "id": "track_08", "title": "SAYAN — Мальборо", "file": "audio/track_08.mp3" },
+    { "id": "track_09", "title": "Мне так холодно", "file": "audio/track_09.mp3" },
+    { "id": "track_10", "title": "Отпусти меня (Не твоя)", "file": "audio/track_10.mp3" },
+    { "id": "track_11", "title": "Mia Boyka — Экспонат", "file": "audio/track_11.mp3" }
+  ]
+}

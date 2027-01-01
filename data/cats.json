@@ -1,0 +1,32 @@
+{
+  "cats": [
+    {
+      "id": "fortuna",
+      "name": "Фортуна",
+      "count": 14,
+      "prefix": "images/fortuna_",
+      "ext": ".jpg"
+    },
+    {
+      "id": "monika",
+      "name": "Моника",
+      "count": 10,
+      "prefix": "images/monika_",
+      "ext": ".jpg"
+    },
+    {
+      "id": "sarabi",
+      "name": "Сараби",
+      "count": 2,
+      "prefix": "images/sarabi_",
+      "ext": ".jpg"
+    },
+    {
+      "id": "simba",
+      "name": "Симбочка",
+      "count": 2,
+      "prefix": "images/simba_",
+      "ext": ".jpg"
+    }
+  ]
+}

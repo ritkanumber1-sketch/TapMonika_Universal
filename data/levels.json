@@ -1,0 +1,9 @@
+{
+  "levels": [
+    { "level": 1, "taps": 0, "reward": 0 },
+    { "level": 2, "taps": 100, "reward": 50 },
+    { "level": 3, "taps": 300, "reward": 120 },
+    { "level": 4, "taps": 700, "reward": 250 },
+    { "level": 5, "taps": 1500, "reward": 500 }
+  ]
+}

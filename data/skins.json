@@ -1,0 +1,8 @@
+{
+  "skins": [
+    { "id": "default", "name": "Классический", "price": 0 },
+    { "id": "santa_hat", "name": "Новогодняя шапка", "price": 200 },
+    { "id": "glasses", "name": "Стильные очки", "price": 350 },
+    { "id": "crown", "name": "Корона", "price": 1000 }
+  ]
+}

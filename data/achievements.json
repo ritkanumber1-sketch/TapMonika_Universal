@@ -1,0 +1,7 @@
+{
+  "achievements": [
+    { "id": "first_tap", "title": "Первый тап", "target": 1 },
+    { "id": "tap_100", "title": "100 тапов", "target": 100 },
+    { "id": "tap_1000", "title": "Тысяча кликов!", "target": 1000 }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "items": [
+    { "id": "cursor_1", "name": "Мягкая лапка", "price": 50, "bonus": 1 },
+    { "id": "cursor_2", "name": "Игрушка-мышка", "price": 200, "bonus": 3 },
+    { "id": "cursor_3", "name": "Кошачий домик", "price": 1000, "bonus": 10 }
+  ]
+}

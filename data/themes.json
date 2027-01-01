@@ -1,0 +1,10 @@
+{
+  "themes": [
+    { "id": "pastel", "name": "Пастельная", "file": "themes/pastel.css" },
+    { "id": "dark", "name": "Тёмная", "file": "themes/dark.css" },
+    { "id": "winter", "name": "Зимняя", "file": "themes/winter.css" },
+    { "id": "neon", "name": "Неон", "file": "css/themes/neon.css" },
+    { "id": "retro", "name": "Ретро", "file": "css/themes/retro.css" },
+    { "id": "summer", "name": "Лето", "file": "css/themes/summer.css" }
+  ]
+}

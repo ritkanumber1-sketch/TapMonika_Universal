@@ -1,0 +1,11 @@
+{
+  "rewards": [
+    { "day": 1, "bonus": 50 },
+    { "day": 2, "bonus": 100 },
+    { "day": 3, "bonus": 150 },
+    { "day": 4, "bonus": 250 },
+    { "day": 5, "bonus": 400 },
+    { "day": 6, "bonus": 600 },
+    { "day": 7, "bonus": 1000 }
+  ]
+}

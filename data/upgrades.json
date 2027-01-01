@@ -1,0 +1,7 @@
+{
+  "upgrades": [
+    { "id": "paw", "name": "Умная лапка", "bonusTap": 1, "price": 50 },
+    { "id": "catnip", "name": "Кошачья мята", "bonusSec": 2, "price": 150 },
+    { "id": "bowl", "name": "Золотая миска", "multiplier": 2, "price": 500 }
+  ]
+}
