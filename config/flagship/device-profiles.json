@@ -1,0 +1,29 @@
+{
+  "profiles": [
+    {
+      "id": "standard",
+      "name": "Обычный 60 Гц",
+      "particles": 6,
+      "blur": "8px"
+    },
+    {
+      "id": "flagship120",
+      "name": "Флагман 120 Гц",
+      "particles": 18,
+      "blur": "24px",
+      "hdrGlow": true
+    },
+    {
+      "id": "foldable",
+      "name": "Складной экран",
+      "splitLayout": true,
+      "particles": 14
+    },
+    {
+      "id": "tablet",
+      "name": "Планшет / Ноутбук",
+      "maxWidth": "980px",
+      "particles": 16
+    }
+  ]
+}
