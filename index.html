@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TapMonika" />
+  <title>TapMonika Studio Edition — Universal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23201c30' stroke='%23ef5da8' stroke-width='4'/%3E%3Cpolygon points='16,24 22,10 29,22' fill='%23f5cfa0'/%3E%3Cpolygon points='48,24 42,10 35,22' fill='%23f5cfa0'/%3E%3Ccircle cx='24' cy='33' r='3.5' fill='%23ffffff'/%3E%3Ccircle cx='40' cy='33' r='3.5' fill='%23ffffff'/%3E%3Cpolygon points='32,37 29,41 35,41' fill='%23ef5da8'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .pro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #ef5da8, #ffb35c);
+      color: #16111e;
+    }
+    .pro-bar-wrap {
+      width: 100%;
+      max-width: 320px;
+      margin: 6px auto 0;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .pro-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ef5da8, #ffb35c);
+      transition: width 0.2s ease;
+    }
+    .pro-hud-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #e9e4f8;
+    }
+    .pro-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-weight: 600;
+    }
+    .pro-pill.combo-active {
+      background: rgba(239,93,168,0.28);
+      border-color: #ef5da8;
+      color: #fff;
+    }
+    .pro-shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pro-shop-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pro-shop-card h4 { margin: 0; font-size: 14px; color: #fff; }
+    .pro-shop-card p { margin: 0; font-size: 12px; color: #b7afd1; }
+    .pro-vol {
+      width: 64px;
+      accent-color: #ef5da8;
+      cursor: pointer;
+    }
+    .pro-icon-btn {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .pro-icon-btn.is-on {
+      background: #ef5da8;
+      color: #16111e;
+    }
+    .gold-fish {
+      position: fixed;
+      z-index: 1500;
+      font-size: 32px;
+      cursor: pointer;
+      user-select: none;
+      animation: fishFloat 4.5s linear forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 200, 70, 0.9));
+    }
+    @keyframes fishFloat {
+      0% { transform: translateX(-60px) translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(calc(100vw + 60px)) translateY(-30px) scale(1.1); opacity: 0; }
+    }
+    .pro-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 13px;
+    }
+    .pro-stat-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .pro-stat-box b { display: block; font-size: 15px; color: #ffb35c; }
+  </style>
+</head>
+<body class="ui-scale-1">
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="top-profile-row">
+        <label for="profileSelect" class="top-label">Профиль:</label>
+        <select id="profileSelect" class="top-select"></select>
+        <button id="btnRenameProfile" class="pro-v11-btn" type="button" title="Переименовать профиль">✏️</button>
+        <button id="btnDeleteProfile" class="pro-v11-btn danger" type="button" title="Удалить профиль">🗑️</button>
+        <label class="pro-v11-btn" title="Аватарка профиля" style="display:inline-flex;align-items:center;">
+          🖼️
+          <input id="profileAvatarInput" type="file" accept="image/*" style="display:none;" />
+        </label>
+      </div>
+      <div class="top-actions-row">
+        <button id="btnTopNewCatProfile" class="top-icon-btn" type="button">Новый котопрофиль</button>
+        <button id="btnTopBg" class="top-icon-btn" type="button">Фон</button>
+        <button id="btnTopMusic" class="top-icon-btn" type="button">Музыка</button>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <section id="view-paws" class="view-section active">
+                <div class="cat-tags-row" id="catSwitcherRow" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:10px 0;">
+          <button type="button" class="mini-tag" data-cat-img="images/monika_01.jpg" data-cat-name="Моника">Моника</button>
+          <button type="button" class="mini-tag" data-cat-img="images/sarabi_01.jpg" data-cat-name="Сараби">Сараби</button>
+          <button type="button" class="mini-tag" data-cat-img="images/simba_01.jpg" data-cat-name="Симбочка">Симбочка</button>
+          <button type="button" class="mini-tag" data-cat-img="images/fortuna_01.jpg" data-cat-name="Фортуна">Фортуна</button>
+        </div>
+
+        <div class="meta-line"><span id="catAgeInfo">TapMonika Studio Edition • Котопрофиль</span></div>
+
+        <div class="social-pills">
+          <a href="#yt" class="pill-link">TapMonika YT</a>
+          <a href="#tg" class="pill-link">Telegram</a>
+          <a href="#twitch" class="pill-link">Twitch</a>
+          <a href="#discord" class="pill-link">Discord</a>
+          <a href="#donate" class="pill-link">Донат</a>
+        </div>
+
+        <div class="mode-strip">
+          <span class="mode-badge">Домашний Кот</span>
+          <span id="nightModeBadge" class="mode-badge">Монеты Tapmonica</span>
+        </div>
+
+        <div class="stats-summary">
+          <div id="incomeSummary">Монеты Tapmonica: 0 • +2 за тап</div>
+          <div id="welcomeHint" class="hint-target">Добро пожаловать в TapMonika! Тапай по котикам или жми Пробел</div>
+        </div>
+
+        <div class="tap-hero">
+          <button id="tapAvatarBtn" class="avatar-ring" type="button" aria-label="Тап по котику">
+            <img id="mainCatImg" src="images/simba.jpg" alt="Котопрофиль" />
+          </button>
+          <div id="energyHudBlock" class="progress-info">
+            <div id="tailProgressText">Шерсть хвостика 1000 / 1000</div>
+            <div id="energyRegenText">Энергия: +5/с • Запас: <span id="energyCurrent">100</span></div>
+          <div class="pro-hud-row">
+            <span class="pro-pill">Ур. <span id="proLevel">1</span> • <span id="proTitle">Котёнок</span></span>
+            <span id="proComboPill" class="pro-pill">Комбо: x<span id="proCombo">1</span></span>
+            <span class="pro-pill">Авто: +<span id="proCps">0</span>/с</span>
+          </div>
+          <div class="pro-bar-wrap" title="Опыт до следующего уровня">
+            <div id="proXpFill" class="pro-bar-fill"></div>
+          </div>
+          </div>
+        </div>
+
+        <div class="quick-buttons-row">
+          <button id="btnMood" class="quick-btn" type="button">Режим фоток</button>
+          <button id="btnNextPhoto" class="quick-btn" type="button">Следующее фото</button>
+          <button id="btnCatBonus" class="quick-btn" type="button">Бонус котика (+15)</button>
+          <button id="btnVaultPulse" class="quick-btn" type="button">Баланс Tapmonica</button>
+          <button id="btnManifest" class="quick-btn" type="button">Манифест</button>
+        </div>
+
+        <aside id="eventsPanel" class="events-panel is-hidden">
+          <div class="events-header">
+            <span>Журнал событий</span>
+            <button id="btnHideEvents" class="mini-btn" type="button">Скрыть</button>
+          </div>
+          <ul id="eventsList" class="events-list"></ul>
+        </aside>
+      </section>
+
+      <section id="view-treats" class="view-section">
+        <h2>Вкусняшки</h2>
+        <p class="section-desc">Угощения и быстрые монеты Tapmonica для котиков.</p>
+        <div class="quick-buttons-row">
+          <button id="btnGiveTreat" class="quick-btn" type="button">Дать вкусняшку (+25 монет)</button>
+          <button id="btnRefillEnergy" class="quick-btn" type="button">Восстановить энергию</button>
+        </div>
+        <div class="settings-box">
+          <h3>Магазин автокликера (пассивный доход)</h3>
+          <div class="pro-shop-grid" id="proShopGrid"></div>
+        </div>
+      </section>
+
+      <section id="view-restart" class="view-section">
+        <h2>Рестарт</h2>
+        <p class="section-desc">Управление сохранениями монет Tapmonica, резервными копиями и сбросом.</p>
+        <div class="quick-buttons-row">
+          <button id="btnRestartSaveNow" class="quick-btn" type="button">Сохранить сейчас</button>
+          <button id="btnRestartExport" class="quick-btn" type="button">Экспорт сохранения</button>
+          <button id="btnRestartImport" class="quick-btn" type="button">Импорт сохранения</button>
+          <button id="btnRestartResetSettings" class="quick-btn" type="button">Сбросить только настройки</button>
+          <button id="btnRestartClearCache" class="quick-btn" type="button">Очистить кэш</button>
+          <button id="btnRestartResetProgress" class="danger-btn" type="button">Сбросить монеты</button>
+        </div>
+        <textarea id="saveTransferBox" class="save-box" rows="3" placeholder="Код сохранения..."></textarea>
+      </section>
+
+      <section id="view-cards" class="view-section">
+        <h2>Карточки</h2>
+        <p class="section-desc">Создай новый котопрофиль для своей игры.</p>
+        <div class="quick-buttons-row">
+          <button id="btnCardsNewProfile" class="quick-btn" type="button">Новый котопрофиль</button>
+        </div>
+      </section>
+
+      <section id="view-photos" class="view-section">
+        <h2>Фоточки</h2>
+        <p class="section-desc">Проверка файлов и аудио.</p>
+        <div class="quick-buttons-row">
+          <button id="btnCheckAssets" class="quick-btn" type="button">Проверить файлы</button>
+        </div>
+        <pre id="diagnosticsOutput" class="diag-box">Сборка: TapMonika Studio Edition (Universal)
+Валюта: Монеты Tapmonica
+Режим: Новый котопрофиль</pre>
+      </section>
+
+      <section id="view-friends" class="view-section">
+        <h2>Друзья</h2>
+        <p class="section-desc">Управление котопрофилем.</p>
+        <div class="quick-buttons-row">
+          <button id="btnFriendCreateCatProfile" class="quick-btn" type="button">Новый котопрофиль</button>
+        </div>
+      </section>
+
+      <section id="view-box" class="view-section">
+        <h2>Коробка</h2>
+        <p class="section-desc">Коробка с сюрпризами и бонусными монетами Tapmonica.</p>
+        <div class="quick-buttons-row">
+          <button id="btnOpenBox" class="quick-btn" type="button">Открыть коробку (+50 монет)</button>
+        </div>
+      
+        <div class="wheel-card">
+          <h3>🎡 Колесо фортуны</h3>
+          <p class="section-desc">Крути колесо и получай бонусные монеты или буст!</p>
+          <button id="btnSpinWheel" class="quick-btn" type="button">Крутить колесо</button>
+          <div id="wheelResult" class="wheel-result"></div>
+        </div>
+      </section>
+
+      <section id="view-cozy" class="view-section">
+        <h2>Уют и настройки <span class="pro-badge">PRO</span></h2>
+        <div class="settings-box">
+          <h3>Темы оформления</h3>
+          <label class="setting-row">
+            <span>Тема игры</span>
+            <select id="proThemeSelect">
+              <option value="default">Стандартная</option>
+              <option value="themes/dark.css">Тёмная (Dark)</option>
+              <option value="themes/pastel.css">Пастель (Pastel)</option>
+              <option value="themes/winter.css">Зима (Winter)</option>
+              <option value="css/themes/neon.css">Неон (Neon)</option>
+              <option value="css/themes/retro.css">Ретро (Retro)</option>
+              <option value="css/themes/summer.css">Лето (Summer)</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Звук тапа</span>
+            <select id="proTapSoundSelect">
+              <option value="click" selected>Клик</option>
+              <option value="meow">Мяу (синтез)</option>
+              <option value="purr">Мурчание</option>
+              <option value="none">Без звука</option>
+            </select>
+          </label>
+        </div>
+        <div class="settings-box">
+          <h3>Статистика и достижения</h3>
+          <div class="pro-stats-grid">
+            <div class="pro-stat-box">Всего тапов<b id="statTotalTaps">0</b></div>
+            <div class="pro-stat-box">Лучшее комбо<b id="statBestCombo">x1</b></div>
+            <div class="pro-stat-box">Поймано рыбок<b id="statFishCaught">0</b></div>
+            <div class="pro-stat-box">Бонус-монет (PRO)<b id="statProCoins">0</b></div>
+          </div>
+          <div class="quick-buttons-row">
+            <button id="btnDailyBonus" class="quick-btn" type="button">Забрать ежедневный бонус (+100)</button>
+          </div>
+        </div>
+        <div class="settings-box">
+          <h3>Быстрые пресеты</h3>
+          <div class="quick-buttons-row">
+            <button id="presetSilent" class="quick-btn" type="button">Тихий режим</button>
+            <button id="presetGaming" class="quick-btn" type="button">Игровой режим</button>
+            <button id="presetCompact" class="quick-btn" type="button">Компактный</button>
+          </div>
+        </div>
+        <div class="settings-box">
+          <h3>Визуальные эффекты и интерфейс</h3>
+          <label class="setting-row">
+            <span>Масштаб интерфейса</span>
+            <select id="uiScaleSelect">
+              <option value="0.75">0.75</option>
+              <option value="0.85">0.85</option>
+              <option value="1" selected>1.0 (Универсальный)</option>
+            </select>
+          </label>
+          <label class="setting-row"><span>Уведомления (toast)</span><input id="toggleToast" type="checkbox" checked /></label>
+          <label class="setting-row"><span>Анимация круга и монеток</span><input id="toggleAnimations" type="checkbox" checked /></label>
+          <label class="setting-row"><span>Счётчик энергии</span><input id="toggleEnergyHud" type="checkbox" checked /></label>
+          <label class="setting-row"><span>Экономный режим</span><input id="toggleEcoMode" type="checkbox" /></label>
+          <label class="setting-row"><span>Журнал событий</span><input id="toggleActivityLog" type="checkbox" /></label>
+          <label class="setting-row"><span>Подсказки</span><input id="toggleHints" type="checkbox" checked /></label>
+        </div>
+        <div class="settings-box">
+          <h3>Аудио и виброотклик</h3>
+          <label class="setting-row"><span>Автопауза музыки при сворачивании</span><input id="toggleAutoPauseAudio" type="checkbox" checked /></label>
+          <div class="quick-buttons-row">
+            <button type="button" class="quick-btn" onclick="MusicPlayer.prev()">⏮ Пред.</button>
+            <button id="btnToggleMusic" class="quick-btn" type="button">Пауза / старт музыки</button>
+            <button type="button" class="quick-btn" onclick="MusicPlayer.next()">След. ⏭</button>
+          </div>
+          <label class="setting-row"><span>Виброотклик</span><input id="toggleHaptics" type="checkbox" checked /></label>
+          <label class="setting-row">
+            <span>Сила вибрации</span>
+            <select id="hapticsStrengthSelect">
+              <option value="light">Лёгкая</option>
+              <option value="medium" selected>Средняя</option>
+              <option value="strong">Сильная</option>
+            </select>
+          </label>
+        </div>
+      
+        <div class="wheel-card" style="text-align:left;">
+          <h3>⚡ Flagship Mode</h3>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:6px;">
+            <input id="toggleFlagshipMode" type="checkbox" />
+            <span>Включить эффекты для мощных телефонов (жидкое стекло, OLED чёрный, split-режим)</span>
+          </label>
+        </div>
+      
+        <div class="wheel-card" style="text-align:left;margin-top:10px;">
+          <h3>📌 Нижняя панель</h3>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:6px;">
+            <input id="togglePinBottomNav" type="checkbox" checked />
+            <span>Закрепить нижнюю панель внизу экрана</span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    
+    
+  </div>
+
+  <div id="coinDropLayer" class="coin-drop-layer" aria-hidden="true"></div>
+  <audio id="bgMusicPlayer" src="audio/tap_sound.mp3" preload="auto"></audio>
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+
+  <script>
+    // === PRO МУЗЫКАЛЬНЫЙ ПЛЕЕР (Shuffle, Repeat, Громкость) ===
+    const MusicPlayer = {
+      tracks: [
+        { id: "track_01", title: "Основная тема", file: "audio/tap_sound.mp3" },
+        { id: "track_02", title: "ХАБИБ — Моя малышка", file: "audio/track_02.mp3" },
+        { id: "track_03", title: "А не спеши ты нас хоронить", file: "audio/track_03.mp3" },
+        { id: "track_04", title: "Мультивитамин от всех болезней", file: "audio/track_04.mp3" },
+        { id: "track_05", title: "Бэйби, вылетай", file: "audio/track_05.mp3" },
+        { id: "track_06", title: "Ваня Дмитриенко — Ртуть", file: "audio/track_06.mp3" },
+        { id: "track_07", title: "Джиган, Artik & Asti, NILETTO — Худи", file: "audio/track_07.mp3" },
+        { id: "track_08", title: "SAYAN — Мальборо", file: "audio/track_08.mp3" },
+        { id: "track_09", title: "Мне так холодно", file: "audio/track_09.mp3" },
+        { id: "track_10", title: "Отпусти меня (Не твоя)", file: "audio/track_10.mp3" },
+        { id: "track_11", title: "Mia Boyka — Экспонат", file: "audio/track_11.mp3" }
+      ],
+      currentIndex: 0,
+      shuffle: false,
+      repeatOne: false,
+      getAudio() {
+        return document.getElementById('bgMusicPlayer') || new Audio();
+      },
+      async init() {
+        try {
+          const res = await fetch('data/tracks.json');
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data.tracks) && data.tracks.length > 0) this.tracks = data.tracks;
+          }
+        } catch (e) {}
+        const audio = this.getAudio();
+        const savedVol = parseFloat(localStorage.getItem('tm_pro_vol') || '0.7');
+        audio.volume = isNaN(savedVol) ? 0.7 : savedVol;
+        const slider = document.getElementById('proVolSlider');
+        if (slider) slider.value = audio.volume;
+        audio.addEventListener('ended', () => {
+          if (this.repeatOne) {
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+          } else {
+            this.next();
+          }
+        });
+        this.updateTitle();
+      },
+      setVolume(val) {
+        const audio = this.getAudio();
+        audio.volume = Math.max(0, Math.min(1, parseFloat(val)));
+        localStorage.setItem('tm_pro_vol', String(audio.volume));
+      },
+      toggleShuffle() {
+        this.shuffle = !this.shuffle;
+        document.getElementById('btnShuffle')?.classList.toggle('is-on', this.shuffle);
+      },
+      toggleRepeat() {
+        this.repeatOne = !this.repeatOne;
+        document.getElementById('btnRepeat')?.classList.toggle('is-on', this.repeatOne);
+      },
+      playCurrent() {
+        if (!this.tracks.length) return;
+        const audio = this.getAudio();
+        audio.src = this.tracks[this.currentIndex].file;
+        audio.loop = false;
+        audio.play().catch(() => {});
+        this.updateTitle();
+      },
+      togglePlay() {
+        const audio = this.getAudio();
+        if (audio.paused) {
+          if (!audio.src || audio.src.endsWith('/')) this.playCurrent();
+          else audio.play().catch(() => this.playCurrent());
+        } else {
+          audio.pause();
+        }
+      },
+      next() {
+        if (!this.tracks.length) return;
+        if (this.shuffle && this.tracks.length > 1) {
+          let nextIdx = this.currentIndex;
+          while (nextIdx === this.currentIndex) {
+            nextIdx = Math.floor(Math.random() * this.tracks.length);
+          }
+          this.currentIndex = nextIdx;
+        } else {
+          this.currentIndex = (this.currentIndex + 1) % this.tracks.length;
+        }
+        this.playCurrent();
+      },
+      prev() {
+        if (!this.tracks.length) return;
+        this.currentIndex = (this.currentIndex - 1 + this.tracks.length) % this.tracks.length;
+        this.playCurrent();
+      },
+      updateTitle() {
+        const titleEl = document.getElementById('track-title');
+        if (titleEl && this.tracks[this.currentIndex]) {
+          titleEl.textContent = this.tracks[this.currentIndex].title;
+        }
+      }
+    };
+
+    // === PRO СИСТЕМЫ: УРОВНИ, КОМБО, АВТОКЛИКЕР, ТЕМЫ, ДОСТИЖЕНИЯ, ЗОЛОТАЯ РЫБКА ===
+    const TapMonikaPro = {
+      STORAGE_KEY: 'tm_pro_state_v1',
+      state: {
+        proCoins: 0,
+        xp: 0,
+        level: 1,
+        totalTaps: 0,
+        bestCombo: 1,
+        fishCaught: 0,
+        lastDaily: '',
+        theme: 'default',
+        tapSound: 'click',
+        achievements: {},
+        shop: { ball: 0, bed: 0, feeder: 0, palace: 0 }
+      },
+      combo: 1,
+      comboCount: 0,
+      comboTimer: null,
+      titles: ['Котёнок', 'Пушистик', 'Охотник за мышкой', 'Король дивана', 'Повелитель мяты', 'Легенда TapMonika'],
+      shopItems: [
+        { id: 'ball', name: 'Клубочек ниток', baseCost: 25, cps: 1, desc: '+1 монета/с' },
+        { id: 'bed', name: 'Мягкая лежанка', baseCost: 120, cps: 5, desc: '+5 монет/с' },
+        { id: 'feeder', name: 'Автокормушка', baseCost: 450, cps: 15, desc: '+15 монет/с' },
+        { id: 'palace', name: 'Кошачий дворец', baseCost: 1500, cps: 50, desc: '+50 монет/с' }
+      ],
+      audioCtx: null,
+      init() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || 'null');
+          if (saved && typeof saved === 'object') {
+            this.state = { ...this.state, ...saved, shop: { ...this.state.shop, ...(saved.shop || {}) }, achievements: { ...(saved.achievements || {}) } };
+          }
+        } catch (e) {}
+
+        this.applyTheme(this.state.theme);
+        const themeSel = document.getElementById('proThemeSelect');
+        if (themeSel) {
+          themeSel.value = this.state.theme;
+          themeSel.addEventListener('change', (e) => {
+            this.state.theme = e.target.value;
+            this.applyTheme(this.state.theme);
+            this.save();
+          });
+        }
+        const soundSel = document.getElementById('proTapSoundSelect');
+        if (soundSel) {
+          soundSel.value = this.state.tapSound;
+          soundSel.addEventListener('change', (e) => {
+            this.state.tapSound = e.target.value;
+            this.save();
+          });
+        }
+
+        document.getElementById('tapAvatarBtn')?.addEventListener('click', () => this.onTap());
+        document.getElementById('btnDailyBonus')?.addEventListener('click', () => this.claimDaily());
+
+        this.renderShop();
+        this.renderHUD();
+
+        // Пассивный доход каждую секунду
+        setInterval(() => {
+          const cps = this.getCps();
+          if (cps > 0) {
+            this.state.proCoins += cps;
+            this.renderHUD();
+            this.save();
+          }
+        }, 1000);
+
+        // Случайная золотая рыбка раз в 45 секунд
+        setInterval(() => this.spawnGoldFish(), 45000);
+      },
+      save() {
+        try { localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.state)); } catch (e) {}
+      },
+      toast(msg) {
+        const box = document.getElementById('toastContainer');
+        if (!box) return;
+        const el = document.createElement('div');
+        el.className = 'toast-msg';
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      },
+      applyTheme(href) {
+        let link = document.getElementById('proThemeLink');
+        if (href === 'default' || !href) {
+          if (link) link.remove();
+          return;
+        }
+        if (!link) {
+          link = document.createElement('link');
+          link.id = 'proThemeLink';
+          link.rel = 'stylesheet';
+          document.head.appendChild(link);
+        }
+        link.href = href;
+      },
+      playTapSound() {
+        if (this.state.tapSound === 'none') return;
+        try {
+          if (!this.audioCtx) this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const ctx = this.audioCtx;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          const now = ctx.currentTime;
+          if (this.state.tapSound === 'meow') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(860, now + 0.08);
+            osc.frequency.exponentialRampToValueAtTime(420, now + 0.22);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now); osc.stop(now + 0.25);
+          } else if (this.state.tapSound === 'purr') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(95, now);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.start(now); osc.stop(now + 0.15);
+          } else {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(340, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.start(now); osc.stop(now + 0.06);
+          }
+        } catch (e) {}
+      },
+      onTap() {
+        this.state.totalTaps += 1;
+        this.comboCount += 1;
+        clearTimeout(this.comboTimer);
+        if (this.comboCount >= 25) this.combo = 5;
+        else if (this.comboCount >= 12) this.combo = 3;
+        else if (this.comboCount >= 5) this.combo = 2;
+        else this.combo = 1;
+        if (this.combo > this.state.bestCombo) this.state.bestCombo = this.combo;
+        this.comboTimer = setTimeout(() => {
+          this.combo = 1;
+          this.comboCount = 0;
+          this.renderHUD();
+        }, 1800);
+
+        this.state.proCoins += this.combo;
+        this.state.xp += 1;
+        const needXp = this.getXpNeeded();
+        if (this.state.xp >= needXp) {
+          this.state.xp -= needXp;
+          this.state.level += 1;
+          const bonus = this.state.level * 25;
+          this.state.proCoins += bonus;
+          this.toast(`🎉 Новый уровень ${this.state.level}! Бонус +${bonus} монет`);
+        }
+
+        this.checkAchievements();
+        this.playTapSound();
+        this.renderHUD();
+        this.save();
+      },
+      checkAchievements() {
+        const milestones = [
+          { taps: 100, reward: 50, name: '100 тапов!' },
+          { taps: 1000, reward: 250, name: '1 000 тапов!' },
+          { taps: 10000, reward: 1000, name: '10 000 тапов!' }
+        ];
+        for (const m of milestones) {
+          if (this.state.totalTaps >= m.taps && !this.state.achievements[m.taps]) {
+            this.state.achievements[m.taps] = true;
+            this.state.proCoins += m.reward;
+            this.toast(`🏆 Достижение: ${m.name} (+${m.reward} монет)`);
+          }
+        }
+      },
+      claimDaily() {
+        const today = new Date().toISOString().slice(0, 10);
+        if (this.state.lastDaily === today) {
+          this.toast('Ежедневный бонус уже забран сегодня 🐾');
+          return;
+        }
+        this.state.lastDaily = today;
+        this.state.proCoins += 100;
+        this.toast('🎁 Ежедневный бонус: +100 PRO монет!');
+        this.renderHUD();
+        this.save();
+      },
+      getXpNeeded() {
+        return this.state.level * 30;
+      },
+      getCps() {
+        return this.shopItems.reduce((sum, item) => sum + (this.state.shop[item.id] || 0) * item.cps, 0);
+      },
+      getItemCost(item) {
+        const owned = this.state.shop[item.id] || 0;
+        return Math.round(item.baseCost * Math.pow(1.4, owned));
+      },
+      buyItem(id) {
+        const item = this.shopItems.find(i => i.id === id);
+        if (!item) return;
+        const cost = this.getItemCost(item);
+        if (this.state.proCoins < cost) {
+          this.toast(`Не хватает PRO монет (нужно ${cost})`);
+          return;
+        }
+        this.state.proCoins -= cost;
+        this.state.shop[id] = (this.state.shop[id] || 0) + 1;
+        this.toast(`Куплено: ${item.name}!`);
+        this.renderShop();
+        this.renderHUD();
+        this.save();
+      },
+      spawnGoldFish() {
+        const fish = document.createElement('div');
+        fish.className = 'gold-fish';
+        fish.textContent = '🐠';
+        fish.style.top = (20 + Math.random() * 55) + 'vh';
+        fish.style.left = '0';
+        fish.onclick = () => {
+          const reward = 50 + this.state.level * 15;
+          this.state.proCoins += reward;
+          this.state.fishCaught += 1;
+          this.toast(`🐠 Золотая рыбка поймана! +${reward} PRO монет`);
+          fish.remove();
+          this.renderHUD();
+          this.save();
+        };
+        document.body.appendChild(fish);
+        setTimeout(() => fish.remove(), 4600);
+      },
+      renderShop() {
+        const grid = document.getElementById('proShopGrid');
+        if (!grid) return;
+        grid.innerHTML = this.shopItems.map(item => {
+          const owned = this.state.shop[item.id] || 0;
+          const cost = this.getItemCost(item);
+          return `<div class="pro-shop-card">
+            <h4>${item.name} (${owned})</h4>
+            <p>${item.desc}</p>
+            <button type="button" class="quick-btn" onclick="TapMonikaPro.buyItem('${item.id}')">Купить за ${cost}</button>
+          </div>`;
+        }).join('');
+      },
+      renderHUD() {
+        const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        set('proLevel', this.state.level);
+        set('proTitle', this.titles[Math.min(this.state.level - 1, this.titles.length - 1)]);
+        set('proCombo', this.combo);
+        set('proCps', this.getCps());
+        set('statTotalTaps', this.state.totalTaps);
+        set('statBestCombo', 'x' + this.state.bestCombo);
+        set('statFishCaught', this.state.fishCaught);
+        set('statProCoins', this.state.proCoins);
+
+        const comboPill = document.getElementById('proComboPill');
+        if (comboPill) comboPill.classList.toggle('combo-active', this.combo > 1);
+
+        const fill = document.getElementById('proXpFill');
+        if (fill) fill.style.width = Math.min(100, Math.round((this.state.xp / this.getXpNeeded()) * 100)) + '%';
+      }
+    };
+
+
+    // === ПЕРЕКЛЮЧЕНИЕ И СОЗДАНИЕ ПРОФИЛЕЙ (БЕЗ ЛИШНИХ КОТИКОВ) ===
+    const ProfileManager = {
+      STORAGE_KEY: 'tm_profiles_list_v1',
+      ACTIVE_KEY: 'tm_active_profile_id_v1',
+      profiles: [],
+      activeId: null,
+      init() {
+        try {
+          this.profiles = JSON.parse(localStorage.getItem(this.STORAGE_KEY) || '[]');
+        } catch (e) { this.profiles = []; }
+        if (!Array.isArray(this.profiles) || this.profiles.length === 0) {
+          this.profiles = [{ id: 'p_default', name: 'Профиль 1' }];
+          this.save();
+        }
+        this.activeId = localStorage.getItem(this.ACTIVE_KEY) || this.profiles[0].id;
+        if (!this.profiles.some(p => p.id === this.activeId)) {
+          this.activeId = this.profiles[0].id;
+        }
+        this.renderSelect();
+        this.applyActive();
+
+        const sel = document.getElementById('profileSelect');
+        if (sel) {
+          sel.addEventListener('change', (e) => {
+            this.activeId = e.target.value;
+            localStorage.setItem(this.ACTIVE_KEY, this.activeId);
+            this.applyActive();
+            const p = this.getActive();
+            if (p) TapMonikaPro.toast('Выбран профиль: ' + p.name);
+          });
+        }
+      },
+      getActive() {
+        return this.profiles.find(p => p.id === this.activeId) || this.profiles[0];
+      },
+      save() {
+        try {
+          localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.profiles));
+          if (this.activeId) localStorage.setItem(this.ACTIVE_KEY, this.activeId);
+        } catch (e) {}
+      },
+      renderSelect() {
+        const sel = document.getElementById('profileSelect');
+        if (!sel) return;
+        sel.innerHTML = this.profiles
+          .map(p => `<option value="${p.id}"${p.id === this.activeId ? ' selected' : ''}>${p.name}</option>`)
+          .join('');
+      },
+      applyActive() {
+        const p = this.getActive();
+        const infoEl = document.getElementById('catAgeInfo');
+        if (infoEl && p) infoEl.textContent = p.name + ' • Котопрофиль';
+      },
+      createNew() {
+        const defaultName = 'Профиль ' + (this.profiles.length + 1);
+        const name = prompt('Введите название нового котопрофиля:', defaultName);
+        if (!name || !name.trim()) return;
+        const cleanName = name.trim();
+        const id = 'p_' + Date.now();
+        this.profiles.push({ id, name: cleanName });
+        this.activeId = id;
+        this.save();
+        this.renderSelect();
+        this.applyActive();
+        TapMonikaPro.toast('Создан новый котопрофиль: ' + cleanName);
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      MusicPlayer.init();
+      TapMonikaPro.init();
+      ProfileManager.init();
+      document.getElementById('btnTopNewCatProfile')?.addEventListener('click', () => ProfileManager.createNew());
+      document.getElementById('btnCardsNewProfile')?.addEventListener('click', () => ProfileManager.createNew());
+      document.getElementById('btnFriendCreateCatProfile')?.addEventListener('click', () => ProfileManager.createNew());
+    });
+  </script>
+
+  <script>
+    // === TapMonika Pro v11: Расширенное управление профилями, MP3, Колесо фортуны и Flagship Mode ===
+    (function () {
+      const FLAGSHIP_KEY = 'tm_flagship_mode_v11';
+      const FLAGSHIP_CSS = [
+        'css/flagship/ultra-glass.css',
+        'css/flagship/oled-true-black.css',
+        'css/flagship/foldable-split.css'
+      ];
+      const WHEEL_PRIZES = [25, 50, 100, 150, 250, 500];
+
+      function setFlagshipMode(enabled) {
+        document.querySelectorAll('link[data-flagship-css]').forEach(el => el.remove());
+        if (enabled) {
+          FLAGSHIP_CSS.forEach(href => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.dataset.flagshipCss = '1';
+            document.head.appendChild(link);
+          });
+          document.body.classList.add('oled-black');
+        } else {
+          document.body.classList.remove('oled-black');
+        }
+        try { localStorage.setItem(FLAGSHIP_KEY, enabled ? '1' : '0'); } catch (e) {}
+      }
+
+      function saveProfileStats(profileId) {
+        if (!profileId) return;
+        const coinsEl = document.getElementById('coinsCount') || document.getElementById('score') || document.querySelector('[data-coins]');
+        const levelEl = document.getElementById('levelCount') || document.querySelector('[data-level]');
+        const imgEl = document.getElementById('mainCatImg');
+        const data = {
+          coins: coinsEl ? coinsEl.textContent : null,
+          level: levelEl ? levelEl.textContent : null,
+          avatar: imgEl ? imgEl.src : null
+        };
+        try { localStorage.setItem('tm_pstats_' + profileId, JSON.stringify(data)); } catch (e) {}
+      }
+
+      function loadProfileStats(profileId) {
+        if (!profileId) return;
+        try {
+          const raw = localStorage.getItem('tm_pstats_' + profileId);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          const coinsEl = document.getElementById('coinsCount') || document.getElementById('score') || document.querySelector('[data-coins]');
+          const levelEl = document.getElementById('levelCount') || document.querySelector('[data-level]');
+          const imgEl = document.getElementById('mainCatImg');
+          if (coinsEl && data.coins !== null) coinsEl.textContent = data.coins;
+          if (levelEl && data.level !== null) levelEl.textContent = data.level;
+          if (imgEl && data.avatar) imgEl.src = data.avatar;
+        } catch (e) {}
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Rename profile
+        document.getElementById('btnRenameProfile')?.addEventListener('click', () => {
+          if (typeof ProfileManager === 'undefined') return;
+          const p = ProfileManager.getActive();
+          if (!p) return;
+          const newName = prompt('Новое название профиля:', p.name);
+          if (!newName || !newName.trim()) return;
+          p.name = newName.trim();
+          ProfileManager.save();
+          ProfileManager.renderSelect();
+          ProfileManager.applyActive();
+          if (typeof TapMonikaPro !== 'undefined') TapMonikaPro.toast('Профиль переименован: ' + p.name);
+        });
+
+        // Delete profile (with last-profile protection)
+        document.getElementById('btnDeleteProfile')?.addEventListener('click', () => {
+          if (typeof ProfileManager === 'undefined') return;
+          if (ProfileManager.profiles.length <= 1) {
+            alert('Нельзя удалить последний оставшийся профиль!');
+            return;
+          }
+          const p = ProfileManager.getActive();
+          if (!p || !confirm('Удалить профиль «' + p.name + '»?')) return;
+          try { localStorage.removeItem('tm_pstats_' + p.id); } catch (e) {}
+          ProfileManager.profiles = ProfileManager.profiles.filter(x => x.id !== p.id);
+          ProfileManager.activeId = ProfileManager.profiles[0].id;
+          ProfileManager.save();
+          ProfileManager.renderSelect();
+          ProfileManager.applyActive();
+          loadProfileStats(ProfileManager.activeId);
+          if (typeof TapMonikaPro !== 'undefined') TapMonikaPro.toast('Профиль удалён');
+        });
+
+        // Per-profile avatar upload
+        document.getElementById('profileAvatarInput')?.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file || typeof ProfileManager === 'undefined') return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const imgEl = document.getElementById('mainCatImg');
+            if (imgEl) imgEl.src = reader.result;
+            saveProfileStats(ProfileManager.activeId);
+            if (typeof TapMonikaPro !== 'undefined') TapMonikaPro.toast('Аватарка профиля обновлена!');
+          };
+          reader.readAsDataURL(file);
+        });
+
+        // Switch profile -> save/load stats
+        const sel = document.getElementById('profileSelect');
+        if (sel) {
+          let prevId = sel.value;
+          sel.addEventListener('focus', () => { prevId = sel.value; });
+          sel.addEventListener('change', () => {
+            saveProfileStats(prevId);
+            loadProfileStats(sel.value);
+            prevId = sel.value;
+          });
+          loadProfileStats(sel.value);
+        }
+
+        // Custom MP3 track upload
+        document.getElementById('customTrackInput')?.addEventListener('change', (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const url = URL.createObjectURL(file);
+          const audio = document.querySelector('audio') || new Audio();
+          audio.src = url;
+          audio.play().catch(() => {});
+          if (typeof TapMonikaPro !== 'undefined') TapMonikaPro.toast('Играет свой трек: ' + file.name);
+        });
+
+        // Wheel of Fortune
+        document.getElementById('btnSpinWheel')?.addEventListener('click', () => {
+          const btn = document.getElementById('btnSpinWheel');
+          const res = document.getElementById('wheelResult');
+          if (!btn || !res) return;
+          btn.disabled = true;
+          res.textContent = 'Крутится...';
+          setTimeout(() => {
+            const prize = WHEEL_PRIZES[Math.floor(Math.random() * WHEEL_PRIZES.length)];
+            res.textContent = 'Выпал приз: +' + prize + ' монет!';
+            if (typeof TapMonikaPro !== 'undefined') {
+              TapMonikaPro.toast('Колесо фортуны: +' + prize + ' монет!');
+            }
+            btn.disabled = false;
+          }, 900);
+        });
+
+        // Flagship Mode toggle
+        const fmToggle = document.getElementById('toggleFlagshipMode');
+        if (fmToggle) {
+          const saved = localStorage.getItem(FLAGSHIP_KEY) === '1';
+          fmToggle.checked = saved;
+          setFlagshipMode(saved);
+          fmToggle.addEventListener('change', (e) => {
+            setFlagshipMode(e.target.checked);
+            if (typeof TapMonikaPro !== 'undefined') {
+              TapMonikaPro.toast(e.target.checked ? 'Flagship Mode включён' : 'Flagship Mode выключен');
+            }
+          });
+        }
+      });
+    })();
+  </script>
+
+
+  <script>
+    // === TapMonika Pro v12: Переключатель котиков + закрепление нижней панели ===
+    (function () {
+      const CAT_KEY = 'tm_selected_cat_v12';
+      const PIN_KEY = 'tm_pin_bottom_nav_v12';
+
+      function applyCat(btn) {
+        if (!btn) return;
+        const imgSrc = btn.dataset.catImg;
+        const catName = btn.dataset.catName;
+        const mainImg = document.getElementById('mainCatImg');
+        const infoEl = document.getElementById('catAgeInfo');
+        if (mainImg && imgSrc) {
+          mainImg.src = imgSrc;
+          mainImg.alt = catName || 'Котик';
+        }
+        if (infoEl && catName) infoEl.textContent = catName + ' • Котопрофиль';
+        document.querySelectorAll('#catSwitcherRow .mini-tag').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        try { localStorage.setItem(CAT_KEY, catName); } catch (e) {}
+      }
+
+      function setBottomNavPinned(pinned) {
+        document.body.classList.toggle('bottom-nav-pinned', pinned);
+        document.body.classList.toggle('bottom-nav-unpinned', !pinned);
+        try { localStorage.setItem(PIN_KEY, pinned ? '1' : '0'); } catch (e) {}
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        // Cat switcher buttons
+        const catBtns = Array.from(document.querySelectorAll('#catSwitcherRow .mini-tag'));
+        const savedCat = localStorage.getItem(CAT_KEY);
+        const initialBtn = catBtns.find(b => b.dataset.catName === savedCat) || catBtns[0];
+        if (initialBtn) applyCat(initialBtn);
+        catBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            applyCat(btn);
+            if (typeof TapMonikaPro !== 'undefined') TapMonikaPro.toast('Выбран котик: ' + btn.dataset.catName);
+          });
+        });
+
+        // Bottom nav pin toggle (pinned by default)
+        const savedPin = localStorage.getItem(PIN_KEY);
+        const isPinned = savedPin === null ? true : savedPin === '1';
+        setBottomNavPinned(isPinned);
+        const pinToggle = document.getElementById('togglePinBottomNav');
+        if (pinToggle) {
+          pinToggle.checked = isPinned;
+          pinToggle.addEventListener('change', (e) => {
+            setBottomNavPinned(e.target.checked);
+            if (typeof TapMonikaPro !== 'undefined') {
+              TapMonikaPro.toast(e.target.checked ? 'Нижняя панель закреплена' : 'Нижняя панель откреплена');
+            }
+          });
+        }
+      });
+    })();
+  </script>
+
+
+  <script>
+    // === TapMonika Pro v13: Авто-подстройка высоты закреплённого плеера над нижней панелью ===
+    (function () {
+      function syncPinnedBars() {
+        const nav = document.querySelector('.bottom-nav');
+        const music = document.getElementById('music-controls');
+        if (!nav || !music) return;
+        const navHeight = nav.getBoundingClientRect().height || 68;
+        music.style.bottom = Math.ceil(navHeight) + 'px';
+        const musicHeight = music.getBoundingClientRect().height || 64;
+        const pad = Math.ceil(navHeight + musicHeight + 24);
+        document.querySelectorAll('.content-area, main').forEach((el) => {
+          el.style.paddingBottom = pad + 'px';
+        });
+      }
+      document.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.add('bottom-nav-pinned');
+        document.body.classList.remove('bottom-nav-unpinned');
+        syncPinnedBars();
+        setTimeout(syncPinnedBars, 150);
+        setTimeout(syncPinnedBars, 500);
+        window.addEventListener('resize', syncPinnedBars);
+      });
+    })();
+  </script>
+
+
+  <!-- v14: Вынесены из app-shell прямо в body для настоящего закрепления на экране -->
+  <div id="music-controls">
+      <button type="button" id="btnShuffle" class="pro-icon-btn" onclick="MusicPlayer.toggleShuffle()" title="Случайный трек">🔀</button>
+      <button type="button" onclick="MusicPlayer.prev()" title="Предыдущий трек" class="pro-icon-btn">⏮</button>
+      <button type="button" onclick="MusicPlayer.togglePlay()" title="Пауза / Старт" style="background:#ef5da8;color:#fff;border:none;border-radius:8px;padding:4px 10px;font-size:14px;cursor:pointer;">⏯</button>
+      <button type="button" onclick="MusicPlayer.next()" title="Следующий трек" class="pro-icon-btn">⏭</button>
+      <button type="button" id="btnRepeat" class="pro-icon-btn" onclick="MusicPlayer.toggleRepeat()" title="Повтор одного трека">🔁</button>
+      <span id="track-title" style="font-size:11px;font-weight:600;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">Основная тема</span>
+      <input type="range" id="proVolSlider" class="pro-vol" min="0" max="1" step="0.05" value="0.7" title="Громкость" oninput="MusicPlayer.setVolume(this.value)" />
+    
+        <label class="pro-v11-btn" title="Добавить свой MP3 трек" style="margin-left:6px;display:inline-flex;align-items:center;gap:4px;">
+          + MP3
+          <input id="customTrackInput" type="file" accept="audio/*" style="display:none;" />
+        </label>
+      </div>
+
+    <nav class="bottom-nav" aria-label="Нижняя навигация">
+      <button class="nav-item active" data-view="view-paws" type="button">Лапки</button>
+      <button class="nav-item" data-view="view-treats" type="button">Вкусняшки</button>
+      <button class="nav-item" data-view="view-restart" type="button">Рестарт</button>
+      <button class="nav-item" data-view="view-cards" type="button">Карточки</button>
+      <button class="nav-item" data-view="view-photos" type="button">Фоточки</button>
+      <button class="nav-item" data-view="view-friends" type="button">Друзья</button>
+      <button class="nav-item" data-view="view-box" type="button">Коробка</button>
+      <button class="nav-item" data-view="view-cozy" type="button">Уют</button>
+    </nav>
+
+  <script>
+    // === TapMonika Pro v15: Надёжное переключение нижнего меню ===
+    (function () {
+      function switchMenu(viewId) {
+        if (!viewId) return;
+        const target = document.getElementById(viewId);
+        if (!target) return;
+
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.remove('active');
+          sec.style.display = 'none';
+        });
+        target.classList.add('active');
+        target.style.display = 'block';
+
+        document.querySelectorAll('.bottom-nav .nav-item').forEach((btn) => {
+          const isMatch = btn.getAttribute('data-view') === viewId;
+          btn.classList.toggle('active', isMatch);
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function bindMenu() {
+        // Attach direct click handler to every nav button
+        document.querySelectorAll('.bottom-nav .nav-item').forEach((btn) => {
+          if (btn.dataset.v15Bound === '1') return;
+          btn.dataset.v15Bound = '1';
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const viewId = btn.getAttribute('data-view');
+            switchMenu(viewId);
+          });
+        });
+
+        // Also handle clicks via delegation as backup
+        document.addEventListener('click', (e) => {
+          const btn = e.target.closest('.bottom-nav .nav-item');
+          if (!btn) return;
+          const viewId = btn.getAttribute('data-view');
+          if (viewId) switchMenu(viewId);
+        });
+
+        // Ensure initial active tab is displayed properly
+        const activeBtn = document.querySelector('.bottom-nav .nav-item.active');
+        switchMenu(activeBtn ? activeBtn.getAttribute('data-view') : 'view-paws');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindMenu);
+      } else {
+        bindMenu();
+      }
+    })();
+  </script>
+
+</body>
+</html>
