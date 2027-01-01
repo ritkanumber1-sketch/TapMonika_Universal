@@ -1,0 +1,64 @@
+/* Закреплённая нижняя панель переключения */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(20, 20, 28, 0.92);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+body {
+  padding-bottom: 80px;
+}
+
+.bottom-nav { position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important; z-index: 1200 !important; }
+
+body.bottom-nav-pinned .bottom-nav { position: fixed !important; bottom: 0 !important; left: 0 !important; right: 0 !important; z-index: 1200 !important; }
+body.bottom-nav-unpinned .bottom-nav { position: static !important; }
+
+/* v13: fixed bottom-nav & music-controls */
+.bottom-nav {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 1200 !important;
+}
+#music-controls {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: calc(64px + max(8px, env(safe-area-inset-bottom))) !important;
+  z-index: 1190 !important;
+}
+
+/* v14: direct body children fixed bars */
+.bottom-nav {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9999 !important;
+}
+#music-controls {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 62px !important;
+  z-index: 9998 !important;
+}

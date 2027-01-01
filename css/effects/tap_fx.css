@@ -1,0 +1,17 @@
+/* TapMonika Pro v16: Tap & Ripple Effects */
+.tm-float-particle {
+  position: fixed;
+  pointer-events: none;
+  font-weight: 800;
+  color: #ff7eb6;
+  z-index: 10000;
+  animation: tmFloatUp 0.75s ease-out forwards;
+}
+@keyframes tmFloatUp {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -48px) scale(1.25); }
+}
+.tm-ripple-active {
+  transform: scale(0.96) !important;
+  transition: transform 0.12s ease !important;
+}

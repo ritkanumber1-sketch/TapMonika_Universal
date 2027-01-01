@@ -1,0 +1,3 @@
+/* Theme: Cyberpunk */
+body.theme-cyberpunk { background: #0a0f24 !important; color: #e0f7ff !important; }
+body.theme-cyberpunk .card, body.theme-cyberpunk .wheel-card { border-color: rgba(0, 240, 255, 0.35) !important; }

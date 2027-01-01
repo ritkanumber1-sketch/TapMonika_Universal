@@ -1,0 +1,5 @@
+/* Эффект жидкого стекла для флагманов */
+.top-bar, .bottom-nav, #music-controls {
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}

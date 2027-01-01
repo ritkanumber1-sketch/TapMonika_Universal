@@ -1,0 +1,9 @@
+/* Двухколоночный режим для складных экранов */
+@media (min-width: 720px) and (max-width: 1100px) {
+  .content-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+}

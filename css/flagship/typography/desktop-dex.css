@@ -1,0 +1,4 @@
+/* Адаптация под настольный режим (Samsung DeX / монитор) */
+@media (min-width: 1200px) {
+  .app-shell { max-width: 980px; margin: 0 auto; }
+}

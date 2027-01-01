@@ -1,0 +1,5 @@
+/* Чисто-чёрный фон для OLED/AMOLED */
+body.oled-black {
+  background: #000000 !important;
+  color: #f4f1ff;
+}
